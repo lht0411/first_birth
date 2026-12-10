@@ -572,11 +572,6 @@
                 </svg>
             </button>
         </div>
-
-        <!-- 모달 하단 캡션 -->
-        <div class="text-center pb-4">
-            <p id="lightbox-caption" class="inline-block px-4 py-1.5 rounded-full bg-black/50 font-batang text-sm text-white drop-shadow">시은이의 첫 번째 생일 기록</p>
-        </div>
     </div>
 
     <!-- 토스트 알림 메시지 박스 -->
@@ -879,12 +874,10 @@
         function updateLightboxContent() {
             const imgEl = document.getElementById('lightbox-image');
             const counterEl = document.getElementById('lightbox-counter');
-            const captionEl = document.getElementById('lightbox-caption');
 
             const item = GALLERY_PHOTOS[currentPhotoIndex];
             imgEl.src = resolvedPhotoSources[currentPhotoIndex] || item.src;
             counterEl.textContent = `${currentPhotoIndex + 1} / ${GALLERY_PHOTOS.length}`;
-            captionEl.textContent = item.caption;
         }
 
         function prevPhoto() {
