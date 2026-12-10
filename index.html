@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>임시은의 첫 번째 생일에 초대합니다</title>
+
+    <!-- SNS / 카카오톡 미리보기(Open Graph) 메타 태그 설정 -->
+    <!-- GitHub Pages 배포 시 미리보기 썸네일 파일명을 preview.png 로 저장해 같은 폴더에 두세요 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="임시은의 첫 번째 생일에 초대합니다">
+    <meta property="og:description" content="2027년 1월 2일 (토) 오전 11시 | 어느멋진날 (지플레이스 5층)">
+    <meta property="og:image" content="./preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="임시은의 첫 번째 생일에 초대합니다">
+    <meta name="twitter:description" content="2027년 1월 2일 (토) 오전 11시 | 어느멋진날 (지플레이스 5층)">
+    <meta name="twitter:image" content="./preview.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: 단아한 한국적 미감을 위한 명조 및 세리프 조합 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hanji: '#FAF9F6',        // 순백의 달항아리 & 한지 아이보리
+                        pure: '#FFFFFF',         // 순백 카드
+                        dahong: '#B8292F',       // 다홍치마 포인트 붉은빛
+                        dahongLight: '#F9ECEC',  // 연한 다홍 배경
+                        meok: '#2C2927',         // 짙은 먹색 본문
+                        meokSub: '#68635E',      // 은은한 회먹색 보조 텍스트
+                        goldLine: '#E6DFD5',     // 은은한 베이지/금빛 보더
+                        goldAccent: '#C5A880',   // 전통 금박 포인트
+                    },
+                    fontFamily: {
+                        serifKr: ['"Noto Serif KR"', '"Gowun Batang"', 'serif'],
+                        batang: ['"Gowun Batang"', 'serif'],
+                        sansKr: ['"Noto Sans KR"', 'sans-serif'],
+                        engSerif: ['"Cormorant Garamond"', 'serif'],
+                    }
+                }
+            }
+        }
+
+        // 이미지 로드 실패 시 즉시 실행되는 안전 대체 함수 (DOM 파싱 전 호출 대비)
+        function createPlaceholderDataUrl(labelText, subText) {
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+                    <rect width="600" height="750" fill="#F5F2EC"/>
+                    <rect x="24" y="24" width="552" height="702" rx="16" fill="none" stroke="#DFD6C7" stroke-width="2"/>
+                    <circle cx="300" cy="310" r="64" fill="#FAF9F6" stroke="#C5A880" stroke-width="1.5"/>
+                    <path d="M300 282 C308 282 314 288 314 296 C314 304 300 318 300 318 C300 318 286 304 286 296 C286 288 292 282 300 282 Z" fill="#B8292F" opacity="0.85"/>
+                    <text x="300" y="425" font-family="serif" font-size="24" fill="#2C2927" text-anchor="middle" font-weight="600">${labelText}</text>
+                    <text x="300" y="462" font-family="sans-serif" font-size="16" fill="#8C857B" text-anchor="middle">${subText}</text>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function handleHeroImageError(img) {
+            if (!img) return;
+            img.onerror = null;
+            img.src = createPlaceholderDataUrl('Lim Si Eun · 1st Birthday', 'main.jpg 사진 파일을 넣어주세요');
+        }
+    </script>
+
+    <style>
+        /* 전체 배경 및 한지 텍스처 스타일링 */
+        body {
+            background-color: #EFECE6;
+            color: #2C2927;
+            font-family: 'Noto Sans KR', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            word-break: keep-all;
+        }
+
+        /* 은은한 한지 질감 */
+        .hanji-paper {
+            background-color: #FAF9F6;
+            background-image: 
+                radial-gradient(rgba(197, 168, 128, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(44, 41, 39, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        /* 스크롤 등장 애니메이션 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 전통 창살/액자 느낌의 아치 프레임 */
+        .arch-frame {
+            border-radius: 180px 180px 16px 16px;
+            box-shadow: 0 16px 36px -10px rgba(44, 41, 39, 0.12);
+        }
+
+        /* 배경음악(BGM) 재생 시 음파 이퀄라이저 애니메이션 */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 13px; }
+        }
+        .music-playing .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+        .music-playing .eq-bar-2 { animation: eqBar 0.55s ease-in-out infinite 0.15s; }
+        .music-playing .eq-bar-3 { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+
+        /* 토스트 알림 애니메이션 */
+        #toast {
+            visibility: hidden;
+            opacity: 0;
+            transform: translate(-50%, 16px);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #toast.show {
+            visibility: visible;
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* 라이트박스 모달 페이드 전환 */
+        #lightbox-modal {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        #lightbox-modal.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen">
+
+    <!-- 
+        [배경음악(BGM) 오디오 요소]
+        GitHub 레포지토리에 원하는 잔잔한 피아노/오르골 음원 파일을 'bgm.mp3' 이름으로 함께 업로드하세요.
+    -->
+    <audio id="bgm-audio" src="./bgm.mp3" loop preload="auto"></audio>
+
+    <!-- 모바일 퍼스트 중앙 정렬 컨테이너 (최대 폭 440px) -->
+    <main class="w-full max-w-[440px] hanji-paper min-h-screen shadow-2xl relative overflow-x-hidden border-x border-goldLine/60">
+
+        <!-- 우측 상단 플로팅 배경음악(BGM) 컨트롤 버튼 -->
+        <div class="sticky top-4 z-40 flex justify-end px-4 pointer-events-none">
+            <button 
+                id="bgm-toggle-btn"
+                type="button"
+                onclick="toggleBgm()"
+                aria-label="배경음악 재생 및 일시정지"
+                class="pointer-events-auto inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-pure/90 backdrop-blur-md border border-goldAccent/60 shadow-md text-meok hover:border-dahong transition-all cursor-pointer"
+            >
+                <!-- 음파 이퀄라이저 아이콘 -->
+                <span id="bgm-equalizer" class="flex items-end gap-[2px] h-3.5 w-3.5 justify-center">
+                    <span class="eq-bar-1 w-[2px] h-1.5 bg-dahong rounded-full transition-all"></span>
+                    <span class="eq-bar-2 w-[2px] h-2.5 bg-dahong rounded-full transition-all"></span>
+                    <span class="eq-bar-3 w-[2px] h-1 bg-dahong rounded-full transition-all"></span>
+                </span>
+                <span id="bgm-status-text" class="font-serifKr text-[11px] font-medium text-meok tracking-tight">BGM</span>
+            </button>
+        </div>
+
+        <!-- 상단 전통 매듭 & 타이틀 -->
+        <div class="pt-3 pb-2 px-6 text-center reveal active">
+            <div class="inline-flex items-center gap-3 text-goldAccent mb-2.5">
+                <span class="w-8 h-[1px] bg-goldAccent/60"></span>
+                <svg class="w-4 h-4 text-dahong" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C13.1 2 14 2.9 14 4C14 4.74 13.6 5.39 13 5.73V7H14.27C14.61 6.4 15.26 6 16 6C17.1 6 18 6.9 18 8C18 8.74 17.6 9.39 17 9.73V11H18.27C18.61 10.4 19.26 10 20 10C21.1 10 22 10.9 22 12C22 13.1 21.1 14 20 14C19.26 14 18.61 13.6 18.27 13H17V14.27C17.6 14.61 18 15.26 18 16C18 17.1 17.1 18 16 18C15.26 18 14.61 17.6 14.27 17H13V18.27C13.6 18.61 14 19.26 14 20C14 21.1 13.1 22 12 22C10.9 22 10 21.1 10 20C10 19.26 10.4 18.61 11 18.27V17H9.73C9.39 17.6 8.74 18 8 18C6.9 18 6 17.1 6 16C6 15.26 6.4 14.61 7 14.27V13H5.73C5.39 13.6 4.74 14 4 14C2.9 14 2 13.1 2 12C2 10.9 2.9 10 4 10C4.74 10 5.39 10.4 5.73 11H7V9.73C6.4 9.39 6 8.74 6 8C6 6.9 6.9 6 8 6C8.74 6 9.39 6.4 9.73 7H11V5.73C10.4 5.39 10 4.74 10 4C10 2.9 10.9 2 12 2ZM12 9.5C10.62 9.5 9.5 10.62 9.5 12C9.5 13.38 10.62 14.5 12 14.5C13.38 14.5 14.5 13.38 14.5 12C14.5 10.62 13.38 9.5 12 9.5Z"/>
+                </svg>
+                <span class="w-8 h-[1px] bg-goldAccent/60"></span>
+            </div>
+
+            <p class="font-engSerif italic text-goldAccent tracking-[0.22em] text-sm uppercase mb-1">
+                Lim Si Eun · 1st Birthday
+            </p>
+            <h1 class="font-serifKr text-[23px] font-medium tracking-tight text-meok leading-snug">
+                시은이의 첫 번째 생일에<br>초대합니다
+            </h1>
+        </div>
+
+        <!-- 1. 히어로 섹션: 메인 한복 사진 아치 프레임 -->
+        <section class="px-6 pt-3 pb-10 reveal active">
+            <div class="relative mx-auto max-w-[340px]">
+                <div class="p-2.5 bg-pure border border-goldLine arch-frame">
+                    <div class="relative overflow-hidden arch-frame bg-[#F4F2EE] aspect-[3/4.1]">
+                        <!-- 
+                            [GitHub Pages 메인 사진 연결 안내]
+                            선택하신 대표 한복 사진의 파일명을 'main.jpg'로 저장하여 index.html과 같은 폴더에 업로드하세요.
+                        -->
+                        <img 
+                            id="hero-image"
+                            src="./main.jpg" 
+                            alt="임시은 아기 첫돌 메인 사진"
+                            class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.02]"
+                            onerror="handleHeroImageError(this)"
+                        >
+                        <!-- 우측 하단 전통 낙관 스타일 배지 -->
+                        <div class="absolute bottom-3 right-3 bg-pure/90 backdrop-blur-sm border border-dahong/30 px-2.5 py-1 rounded-md shadow-sm">
+                            <span class="font-serifKr text-[11px] font-semibold text-dahong tracking-widest">첫돌 · 林是誾</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 일시 및 장소 요약 배너 -->
+            <div class="mt-8 text-center">
+                <div class="inline-block px-5 py-3.5 rounded-2xl bg-pure border border-goldLine/90 shadow-[0_4px_20px_rgba(44,41,39,0.04)]">
+                    <p class="font-serifKr text-[15px] font-medium text-meok tracking-wide">
+                        2027년 1월 2일 토요일 오전 11시
+                    </p>
+                    <div class="w-6 h-[1px] bg-dahong/40 mx-auto my-2"></div>
+                    <p class="font-sansKr text-[13.5px] text-meokSub font-normal">
+                        어느멋진날 <span class="text-goldAccent mx-1">|</span> 지플레이스 5층
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구분선 -->
+        <div class="flex items-center justify-center gap-2 py-2 opacity-60">
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-dahong"></span>
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+        </div>
+
+        <!-- 2. 초대의 글 & 아기 소개 섹션 -->
+        <section class="px-7 py-10 text-center reveal">
+            <p class="font-engSerif italic text-goldAccent text-sm tracking-[0.2em] mb-1">INVITATION</p>
+            <h2 class="font-serifKr text-lg font-medium text-meok mb-6">소중한 분들을 초대합니다</h2>
+
+            <div class="font-batang text-[15px] leading-[2.05] text-meok/90 space-y-4">
+                <p>
+                    열두 달의 계절을 지나며<br>
+                    맑은 웃음과 따뜻한 사랑을 배운 시은이가<br>
+                    어느덧 첫 번째 생일을 맞이하였습니다.
+                </p>
+                <p>
+                    작은 손짓 하나에도 기쁨이 되었던 지난 일 년,<br>
+                    시은이가 건강하고 바르게 자랄 수 있도록<br>
+                    아낌없는 사랑과 응원을 보내주신 분들께<br>
+                    깊은 감사의 마음을 전합니다.
+                </p>
+                <p>
+                    귀한 걸음 하시어<br>
+                    시은이의 첫 생일을 함께 축복해 주시면<br>
+                    더없는 기쁨으로 간직하겠습니다.
+                </p>
+            </div>
+
+            <!-- 아기 프로필 카드 -->
+            <div class="mt-9 bg-pure rounded-2xl border border-goldLine p-6 shadow-[0_6px_24px_rgba(44,41,39,0.03)] relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-hanji border border-goldLine/50 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-dahongLight text-dahong font-serifKr text-xs font-medium mb-2.5">
+                        우리 아기 소개
+                    </span>
+                    <h3 class="font-serifKr text-xl font-semibold text-meok tracking-wide">
+                        임 시 은 <span class="text-sm font-normal text-meokSub ml-1">(林是誾)</span>
+                    </h3>
+                    <p class="font-engSerif italic text-meokSub text-base tracking-wider mt-0.5">
+                        Lim Si Eun
+                    </p>
+
+                    <div class="my-4 border-t border-dashed border-goldLine"></div>
+
+                    <div class="grid grid-cols-2 gap-3 text-left text-xs sm:text-[13px]">
+                        <div class="bg-hanji/80 rounded-xl p-3 border border-goldLine/60">
+                            <span class="block text-meokSub text-[11px] mb-0.5">태어난 날</span>
+                            <span class="font-serifKr font-medium text-meok">2026년 1월 5일</span>
+                        </div>
+                        <div class="bg-hanji/80 rounded-xl p-3 border border-goldLine/60">
+                            <span class="block text-meokSub text-[11px] mb-0.5">첫 생일 잔치</span>
+                            <span class="font-serifKr font-medium text-dahong">2027년 1월 2일</span>
+                        </div>
+                    </div>
+
+                    <p id="days-since-birth" class="mt-3.5 text-[12px] text-meokSub font-batang">
+                        2026년 1월 5일, 세상에 온 소중한 선물
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구분선 -->
+        <div class="flex items-center justify-center gap-2 py-1 opacity-60">
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldAccent"></span>
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+        </div>
+
+        <!-- 3. 날짜 안내: 실시간 D-Day & 2027년 1월 달력 -->
+        <section class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <p class="font-engSerif italic text-goldAccent text-sm tracking-[0.2em] mb-1">THE DAY</p>
+                <h2 class="font-serifKr text-lg font-medium text-meok">돌잔치 날짜 안내</h2>
+                <p class="font-serifKr text-[15px] text-dahong font-medium mt-2">
+                    2027년 1월 2일 토요일 오전 11시
+                </p>
+            </div>
+
+            <!-- 실시간 D-Day 카운트다운 카드 -->
+            <div class="bg-pure rounded-2xl border border-goldLine p-5 mb-6 shadow-[0_6px_24px_rgba(44,41,39,0.03)] text-center">
+                <div id="dday-badge" class="inline-block px-3.5 py-1 rounded-full bg-dahong text-pure font-serifKr text-xs font-medium tracking-wider mb-4">
+                    시은이의 첫 생일까지
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 max-w-[300px] mx-auto">
+                    <div class="bg-hanji rounded-xl py-3 px-1 border border-goldLine/80">
+                        <span id="cd-days" class="block font-serifKr text-xl font-semibold text-meok">00</span>
+                        <span class="text-[10px] text-meokSub uppercase tracking-wider mt-0.5 block">Days</span>
+                    </div>
+                    <div class="bg-hanji rounded-xl py-3 px-1 border border-goldLine/80">
+                        <span id="cd-hours" class="block font-serifKr text-xl font-semibold text-meok">00</span>
+                        <span class="text-[10px] text-meokSub uppercase tracking-wider mt-0.5 block">Hours</span>
+                    </div>
+                    <div class="bg-hanji rounded-xl py-3 px-1 border border-goldLine/80">
+                        <span id="cd-mins" class="block font-serifKr text-xl font-semibold text-meok">00</span>
+                        <span class="text-[10px] text-meokSub uppercase tracking-wider mt-0.5 block">Min</span>
+                    </div>
+                    <div class="bg-hanji rounded-xl py-3 px-1 border border-goldLine/80">
+                        <span id="cd-secs" class="block font-serifKr text-xl font-semibold text-dahong">00</span>
+                        <span class="text-[10px] text-meokSub uppercase tracking-wider mt-0.5 block">Sec</span>
+                    </div>
+                </div>
+
+                <p id="dday-summary-text" class="mt-3.5 text-xs text-meokSub font-batang">
+                    설레는 마음으로 기다리고 있습니다
+                </p>
+            </div>
+
+            <!-- 2027년 1월 달력 카드 -->
+            <div class="bg-pure rounded-2xl border border-goldLine p-6 shadow-[0_6px_24px_rgba(44,41,39,0.03)]">
+                <div class="flex items-center justify-between border-b border-goldLine pb-3.5 mb-4">
+                    <span class="font-engSerif text-lg font-semibold text-goldAccent tracking-widest">2027. 01</span>
+                    <span class="font-serifKr text-sm font-medium text-meok">2027년 1월</span>
+                </div>
+
+                <!-- 요일 헤더 -->
+                <div class="grid grid-cols-7 text-center text-xs font-medium mb-3">
+                    <span class="text-dahong">일</span>
+                    <span class="text-meokSub">월</span>
+                    <span class="text-meokSub">화</span>
+                    <span class="text-meokSub">수</span>
+                    <span class="text-meokSub">목</span>
+                    <span class="text-meokSub">금</span>
+                    <span class="text-[#3B6E8C]">토</span>
+                </div>
+
+                <!-- 2027년 1월 날짜 그리드 -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-y-2 text-center text-sm font-serifKr"></div>
+
+                <!-- 달력 하단 안내 범례 -->
+                <div class="mt-5 pt-3.5 border-t border-dashed border-goldLine flex items-center justify-center gap-2 text-xs text-meok">
+                    <span class="w-2.5 h-2.5 rounded-full bg-dahong inline-block"></span>
+                    <span class="font-serifKr">1월 2일 (토) 오전 11시 · <strong class="text-dahong font-semibold">시은이 돌잔치</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구분선 -->
+        <div class="flex items-center justify-center gap-2 py-1 opacity-60">
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-dahong"></span>
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+        </div>
+
+        <!-- 4. 오시는 길 & 지도 앱 연동 -->
+        <section class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <p class="font-engSerif italic text-goldAccent text-sm tracking-[0.2em] mb-1">LOCATION</p>
+                <h2 class="font-serifKr text-lg font-medium text-meok">오시는 길</h2>
+            </div>
+
+            <div class="bg-pure rounded-2xl border border-goldLine p-6 shadow-[0_6px_24px_rgba(44,41,39,0.03)]">
+                <div class="text-center">
+                    <h3 class="font-serifKr text-lg font-semibold text-meok">어느멋진날</h3>
+                    <p class="text-xs text-goldAccent font-medium mt-0.5">지플레이스 5층</p>
+
+                    <p id="venue-address" class="mt-3.5 text-[14px] text-meok/90 leading-relaxed font-normal">
+                        전남광주 북구 하서로483번길 2<br>지플레이스 5층
+                    </p>
+
+                    <!-- 주소 클립보드 복사 버튼 -->
+                    <div class="mt-4 flex justify-center">
+                        <button 
+                            type="button"
+                            onclick="copyAddress()"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-hanji hover:bg-goldLine/50 active:scale-95 border border-goldLine text-xs font-medium text-meok transition-all cursor-pointer"
+                        >
+                            <svg class="w-3.5 h-3.5 text-dahong" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>주소 클립보드 복사</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 네이버 플레이스 안내 카드 -->
+                <div class="mt-6 rounded-xl overflow-hidden border border-goldLine bg-hanji">
+                    <div class="p-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pure border border-goldLine flex items-center justify-center text-dahong shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.418 0-8-5.373-8-10a8 8 0 1 1 16 0c0 4.627-3.582 10-8 10z"/>
+                                    <circle cx="12" cy="11" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-serifKr text-sm font-semibold text-meok">어느멋진날 위치 보기</p>
+                                <p class="text-[11.5px] text-meokSub">네이버 플레이스 상세 지도 연결</p>
+                            </div>
+                        </div>
+                        <a 
+                            href="https://naver.me/GVAWbrlZ" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="px-3 py-1.5 rounded-lg bg-meok text-pure text-xs font-medium hover:bg-meok/85 transition"
+                        >
+                            상세보기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 지도 & 내비게이션 3종 연동 버튼 -->
+                <div class="mt-5">
+                    <p class="text-[11.5px] text-center text-meokSub mb-2.5">원하시는 지도 앱을 선택하시면 길안내가 연결됩니다</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <!-- 네이버지도 -->
+                        <a 
+                            href="https://naver.me/GVAWbrlZ" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-pure hover:bg-hanji active:scale-95 border border-goldLine transition text-center"
+                        >
+                            <span class="w-7 h-7 rounded-lg bg-[#03C75A] text-white font-bold text-xs flex items-center justify-center mb-1.5 shadow-sm">N</span>
+                            <span class="text-xs font-medium text-meok">네이버지도</span>
+                        </a>
+
+                        <!-- 카카오맵 -->
+                        <a 
+                            href="https://map.kakao.com/link/search/전남광주 북구 하서로483번길 2" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-pure hover:bg-hanji active:scale-95 border border-goldLine transition text-center"
+                        >
+                            <span class="w-7 h-7 rounded-lg bg-[#FEE500] text-[#191919] font-bold text-xs flex items-center justify-center mb-1.5 shadow-sm">K</span>
+                            <span class="text-xs font-medium text-meok">카카오맵</span>
+                        </a>
+
+                        <!-- 티맵(TMAP) -->
+                        <button 
+                            type="button"
+                            onclick="openTmap()"
+                            class="flex flex-col items-center justify-center py-3 px-2 rounded-xl bg-pure hover:bg-hanji active:scale-95 border border-goldLine transition text-center cursor-pointer"
+                        >
+                            <span class="w-7 h-7 rounded-lg bg-[#2B66F6] text-white font-bold text-xs flex items-center justify-center mb-1.5 shadow-sm">T</span>
+                            <span class="text-xs font-medium text-meok">티맵</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 구분선 -->
+        <div class="flex items-center justify-center gap-2 py-1 opacity-60">
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-goldAccent"></span>
+            <span class="w-12 h-[1px] bg-goldLine"></span>
+        </div>
+
+        <!-- 5. 아이 성장 앨범 갤러리 섹션 (12장 · 3x4 배열, 초대장 링크 공유하기 바로 윗쪽) -->
+        <section class="px-6 py-10 reveal">
+            <div class="text-center mb-6">
+                <p class="font-engSerif italic text-goldAccent text-sm tracking-[0.2em] mb-1">GALLERY</p>
+                <h2 class="font-serifKr text-lg font-medium text-meok">시은이의 성장 앨범</h2>
+                <p class="font-batang text-xs text-meokSub mt-1.5">사진을 터치하시면 크게 보실 수 있습니다</p>
+            </div>
+
+            <!-- 
+                [GitHub Pages 갤러리 사진 연결 안내]
+                원하시는 시은이 사진 12장을 'gallery1.jpg' ~ 'gallery12.jpg' 이름으로 저장해 같은 폴더에 업로드하세요.
+            -->
+            <div id="gallery-grid" class="grid grid-cols-3 gap-2">
+                <!-- JavaScript로 12장(3x4)의 썸네일 카드가 렌더링됩니다 -->
+            </div>
+        </section>
+
+        <!-- 6. 하단 초대장 링크 공유 & 푸터 -->
+        <footer class="px-6 pt-2 pb-14 text-center reveal">
+            <div class="bg-pure/90 rounded-2xl border border-goldLine p-5 shadow-[0_6px_24px_rgba(44,41,39,0.03)]">
+                <p class="font-batang text-xs text-meokSub mb-3.5">
+                    소중한 지인분들께 시은이의 돌잔치 소식을 전해 보세요
+                </p>
+                <button 
+                    type="button"
+                    onclick="shareInvitation()"
+                    class="w-full py-3.5 px-5 rounded-xl bg-dahong hover:bg-[#9E2126] active:scale-[0.99] text-pure font-serifKr text-sm font-medium shadow-md shadow-dahong/15 transition flex items-center justify-center gap-2 cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                    </svg>
+                    <span>초대장 링크 공유하기</span>
+                </button>
+            </div>
+
+            <div class="mt-9 text-meokSub/70">
+                <p class="font-engSerif italic text-sm tracking-widest">Lim Si Eun · 2027. 01. 02</p>
+                <p class="text-[11px] mt-1 font-batang">시은이의 첫 번째 생일을 함께해 주셔서 감사합니다.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- 전체화면 사진 보기 라이트박스 모달 -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col justify-between p-4 select-none">
+        <!-- 모달 상단 바: 현재 순서 및 닫기 버튼 -->
+        <div class="flex items-center justify-between text-white/90 pt-2 px-1">
+            <span id="lightbox-counter" class="font-engSerif text-base tracking-widest">1 / 12</span>
+            <button 
+                type="button"
+                onclick="closeLightbox()"
+                aria-label="사진 크게보기 닫기"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 모달 중앙: 이미지 영역 및 좌우 화살표 -->
+        <div id="lightbox-touch-area" class="relative flex-1 flex items-center justify-center my-3 overflow-hidden">
+            <button 
+                type="button"
+                onclick="prevPhoto()"
+                aria-label="이전 사진"
+                class="absolute left-1 z-10 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white/90 flex items-center justify-center transition cursor-pointer"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <img 
+                id="lightbox-image" 
+                src="" 
+                alt="시은이 성장 앨범 확대 사진"
+                class="max-h-[74vh] max-w-full rounded-xl object-contain shadow-2xl transition-opacity duration-200"
+            >
+
+            <button 
+                type="button"
+                onclick="nextPhoto()"
+                aria-label="다음 사진"
+                class="absolute right-1 z-10 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white/90 flex items-center justify-center transition cursor-pointer"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 모달 하단 캡션 -->
+        <div class="text-center pb-3">
+            <p id="lightbox-caption" class="font-batang text-sm text-white/85">시은이의 소중한 순간</p>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 메시지 박스 -->
+    <div id="toast" class="fixed bottom-8 left-1/2 z-50 px-5 py-3 rounded-full bg-meok/95 text-pure text-xs font-medium shadow-xl whitespace-nowrap flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-dahong"></span>
+        <span id="toast-message">주소가 복사되었습니다</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * [설정 영역] 사진 파일명 및 문구를 여기에서 손쉽게 수정할 수 있습니다.
+         * ============================================================================
+         */
+        const GALLERY_PHOTOS = [
+            { src: './gallery1.jpg', caption: '세상에 첫인사를 건넨 날', label: '01 · 탄생' },
+            { src: './gallery2.jpg', caption: '조그마한 손과 발의 기록', label: '02 · 신생아' },
+            { src: './gallery3.jpg', caption: '방긋방긋 첫 미소를 지은 날', label: '03 · 50일' },
+            { src: './gallery4.jpg', caption: '건강하게 맞이한 백일의 기쁨', label: '04 · 백일' },
+            { src: './gallery5.jpg', caption: '호기심 가득한 반짝이는 눈빛', label: '05 · 4개월' },
+            { src: './gallery6.jpg', caption: '뒤집기에 성공하고 뿌듯한 표정', label: '06 · 5개월' },
+            { src: './gallery7.jpg', caption: '혼자서도 씩씩하게 앉아있어요', label: '07 · 6개월' },
+            { src: './gallery8.jpg', caption: '이유식도 맛있게 냠냠 먹는 날', label: '08 · 7개월' },
+            { src: './gallery9.jpg', caption: '햇살처럼 맑게 웃는 시은이', label: '09 · 8개월' },
+            { src: './gallery10.jpg', caption: '아장아장 첫걸음을 내딛던 순간', label: '10 · 10개월' },
+            { src: './gallery11.jpg', caption: '사랑스러운 한복 자태의 시은이', label: '11 · 돌촬영' },
+            { src: './gallery12.jpg', caption: '어느덧 맞이한 첫 번째 생일', label: '12 · 첫돌' }
+        ];
+
+        /**
+         * 1. 배경음악(BGM) 컨트롤 & 모바일 스마트 자동재생 (bgm.mp3 미존재 시 웹 오르골 사운드 자동 지원)
+         */
+        const bgmAudio = document.getElementById('bgm-audio');
+        const bgmBtn = document.getElementById('bgm-toggle-btn');
+        const bgmStatusText = document.getElementById('bgm-status-text');
+        let isBgmPlaying = false;
+        let userManuallyPaused = false;
+        let synthAudioCtx = null;
+        let synthInterval = null;
+        let usingSynthFallback = false;
+
+        // bgm.mp3가 아직 업로드되지 않았거나 미리보기 환경일 때 작동하는 잔잔한 오르골 선율
+        function startMusicBoxFallback() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return false;
+                if (!synthAudioCtx) synthAudioCtx = new AudioContextClass();
+                if (synthAudioCtx.state === 'suspended') synthAudioCtx.resume();
+
+                // 자장가풍 펜타토닉 오르골 음계 (Hz)
+                const notes = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33, 523.25, 587.33, 659.25, 523.25];
+                let step = 0;
+
+                const playNote = () => {
+                    if (!isBgmPlaying || !usingSynthFallback) return;
+                    const now = synthAudioCtx.currentTime;
+                    const osc = synthAudioCtx.createOscillator();
+                    const gain = synthAudioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+
+                    osc.connect(gain);
+                    gain.connect(synthAudioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 1.15);
+                    step++;
+                };
+
+                usingSynthFallback = true;
+                playNote();
+                if (synthInterval) clearInterval(synthInterval);
+                synthInterval = setInterval(playNote, 750);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function stopMusicBoxFallback() {
+            usingSynthFallback = false;
+            if (synthInterval) {
+                clearInterval(synthInterval);
+                synthInterval = null;
+            }
+        }
+
+        function updateBgmUI(playing) {
+            isBgmPlaying = playing;
+            if (playing) {
+                bgmBtn.classList.add('music-playing', 'border-dahong/70');
+                bgmStatusText.textContent = 'BGM ON';
+                bgmStatusText.classList.add('text-dahong');
+            } else {
+                bgmBtn.classList.remove('music-playing', 'border-dahong/70');
+                bgmStatusText.textContent = 'BGM OFF';
+                bgmStatusText.classList.remove('text-dahong');
+            }
+        }
+
+        function toggleBgm() {
+            if (isBgmPlaying) {
+                if (bgmAudio) bgmAudio.pause();
+                stopMusicBoxFallback();
+                userManuallyPaused = true;
+                updateBgmUI(false);
+                showToast('배경음악이 일시정지되었습니다');
+            } else {
+                userManuallyPaused = false;
+                if (bgmAudio) {
+                    bgmAudio.play().then(() => {
+                        stopMusicBoxFallback();
+                        updateBgmUI(true);
+                        showToast('배경음악이 재생됩니다');
+                    }).catch(() => {
+                        if (startMusicBoxFallback()) {
+                            updateBgmUI(true);
+                            showToast('오르골 배경음악이 재생됩니다');
+                        }
+                    });
+                } else if (startMusicBoxFallback()) {
+                    updateBgmUI(true);
+                    showToast('오르골 배경음악이 재생됩니다');
+                }
+            }
+        }
+
+        // 모바일 브라우저 정책 대응: 첫 화면 터치 또는 스크롤 시 자연스럽게 배경음악 시작
+        function tryAutoPlayOnInteraction() {
+            if (isBgmPlaying || userManuallyPaused) return;
+            if (bgmAudio) {
+                bgmAudio.play().then(() => {
+                    stopMusicBoxFallback();
+                    updateBgmUI(true);
+                    removeInteractionListeners();
+                }).catch(() => {
+                    if (startMusicBoxFallback()) {
+                        updateBgmUI(true);
+                        removeInteractionListeners();
+                    }
+                });
+            } else if (startMusicBoxFallback()) {
+                updateBgmUI(true);
+                removeInteractionListeners();
+            }
+        }
+
+        function removeInteractionListeners() {
+            document.removeEventListener('touchstart', tryAutoPlayOnInteraction);
+            document.removeEventListener('click', tryAutoPlayOnInteraction);
+            window.removeEventListener('scroll', tryAutoPlayOnInteraction);
+        }
+
+        document.addEventListener('touchstart', tryAutoPlayOnInteraction, { passive: true });
+        document.addEventListener('click', tryAutoPlayOnInteraction, { passive: true });
+        window.addEventListener('scroll', tryAutoPlayOnInteraction, { passive: true });
+
+        /**
+         * 2. 토스트 알림 유틸리티
+         */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        /**
+         * 3. 클립보드 복사 공통 함수
+         */
+        function copyToClipboard(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg))
+                    .catch(() => fallbackCopyText(text, successMsg));
+            } else {
+                fallbackCopyText(text, successMsg);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('복사에 실패했습니다. 주소를 길게 눌러 복사해주세요.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function copyAddress() {
+            copyToClipboard('전남광주 북구 하서로483번길 2 지플레이스 5층', '주소가 클립보드에 복사되었습니다');
+        }
+
+        function shareInvitation() {
+            const shareUrl = window.location.href;
+            const shareTitle = '임시은의 첫 번째 생일에 초대합니다';
+            const shareText = '2027년 1월 2일 (토) 오전 11시 | 어느멋진날 (지플레이스 5층)';
+
+            if (navigator.share) {
+                navigator.share({
+                    title: shareTitle,
+                    text: shareText,
+                    url: shareUrl
+                }).catch(() => {});
+            } else {
+                copyToClipboard(shareUrl, '초대장 링크(URL)가 복사되었습니다');
+            }
+        }
+
+        function openTmap() {
+            const destinationName = encodeURIComponent('전남광주 북구 하서로483번길 2');
+            const tmapScheme = `tmap://search?name=${destinationName}`;
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (!isMobile) {
+                copyToClipboard('전남광주 북구 하서로483번길 2 지플레이스 5층', '모바일에서 티맵이 실행됩니다. 주소가 복사되었습니다.');
+                return;
+            }
+
+            const clickedAt = Date.now();
+            window.location.href = tmapScheme;
+
+            setTimeout(() => {
+                if (Date.now() - clickedAt < 2000) {
+                    showToast('티맵 앱이 설치되어 있지 않다면 주소를 복사해 검색해주세요');
+                }
+            }, 1500);
+        }
+
+        /**
+         * 4. 성장 앨범 갤러리 렌더링 & 전체화면 라이트박스 제어
+         */
+        let currentPhotoIndex = 0;
+        const resolvedPhotoSources = [];
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+
+            GALLERY_PHOTOS.forEach((photo, index) => {
+                resolvedPhotoSources[index] = photo.src;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => openLightbox(index);
+                btn.className = 'group relative aspect-square rounded-xl overflow-hidden bg-pure border border-goldLine/80 shadow-sm focus:outline-none cursor-pointer';
+
+                const img = document.createElement('img');
+                img.src = photo.src;
+                img.alt = photo.caption;
+                img.className = 'w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105';
+                img.onerror = function() {
+                    const fallbackUrl = createPlaceholderDataUrl(photo.label, `gallery${index + 1}.jpg`);
+                    this.src = fallbackUrl;
+                    resolvedPhotoSources[index] = fallbackUrl;
+                };
+
+                const overlay = document.createElement('div');
+                overlay.className = 'absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors';
+
+                btn.appendChild(img);
+                btn.appendChild(overlay);
+                grid.appendChild(btn);
+            });
+        }
+
+        function openLightbox(index) {
+            currentPhotoIndex = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightboxContent() {
+            const imgEl = document.getElementById('lightbox-image');
+            const counterEl = document.getElementById('lightbox-counter');
+            const captionEl = document.getElementById('lightbox-caption');
+
+            const item = GALLERY_PHOTOS[currentPhotoIndex];
+            imgEl.src = resolvedPhotoSources[currentPhotoIndex] || item.src;
+            counterEl.textContent = `${currentPhotoIndex + 1} / ${GALLERY_PHOTOS.length}`;
+            captionEl.textContent = item.caption;
+        }
+
+        function prevPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+            updateLightboxContent();
+        }
+
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % GALLERY_PHOTOS.length;
+            updateLightboxContent();
+        }
+
+        // 라이트박스 모바일 터치 스와이프 및 키보드 방향키 지원
+        let touchStartX = 0;
+        const touchArea = document.getElementById('lightbox-touch-area');
+        if (touchArea) {
+            touchArea.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            touchArea.addEventListener('touchend', (e) => {
+                const touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) nextPhoto();
+                    else prevPhoto();
+                }
+            }, { passive: true });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightbox-modal');
+            if (!modal || !modal.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevPhoto();
+            if (e.key === 'ArrowRight') nextPhoto();
+        });
+
+        /**
+         * 6. 2027년 1월 달력 생성 (2027년 1월 1일 = 금요일, 총 31일)
+         */
+        function renderJanuary2027Calendar() {
+            const grid = document.getElementById('calendar-grid');
+            if (!grid) return;
+
+            const year = 2027;
+            const month = 0; // 1월
+            const firstDayOfWeek = new Date(year, month, 1).getDay(); // 5 (금요일)
+            const daysInMonth = new Date(year, month + 1, 0).getDate(); // 31일
+
+            grid.innerHTML = '';
+
+            for (let i = 0; i < firstDayOfWeek; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'py-2';
+                grid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayOfWeek = (firstDayOfWeek + day - 1) % 7;
+                const cell = document.createElement('div');
+                cell.className = 'flex flex-col items-center justify-center py-1.5 relative';
+
+                if (day === 2) {
+                    cell.innerHTML = `
+                        <span class="w-8 h-8 rounded-full bg-dahong text-pure font-semibold flex items-center justify-center shadow-md shadow-dahong/25">
+                            ${day}
+                        </span>
+                        <span class="text-[9px] text-dahong font-sansKr font-semibold mt-0.5 tracking-tighter">돌잔치</span>
+                    `;
+                } else {
+                    let textColor = 'text-meok';
+                    if (dayOfWeek === 0 || day === 1) textColor = 'text-dahong/80';
+                    else if (dayOfWeek === 6) textColor = 'text-[#3B6E8C]';
+
+                    cell.innerHTML = `
+                        <span class="w-8 h-8 flex items-center justify-center ${textColor}">
+                            ${day}
+                        </span>
+                    `;
+                }
+
+                grid.appendChild(cell);
+            }
+        }
+
+        /**
+         * 7. 실시간 D-Day 카운트다운 및 아기 생후 일수 계산 (KST 기준)
+         */
+        function updateCountdowns() {
+            const eventDate = new Date('2027-01-02T11:00:00+09:00');
+            const birthDate = new Date('2026-01-05T00:00:00+09:00');
+            const now = new Date();
+
+            const daysSinceBirthEl = document.getElementById('days-since-birth');
+            if (daysSinceBirthEl) {
+                const diffBirthMs = now.getTime() - birthDate.getTime();
+                if (diffBirthMs >= 0) {
+                    const daysAlive = Math.floor(diffBirthMs / (1000 * 60 * 60 * 24)) + 1;
+                    daysSinceBirthEl.innerHTML = `2026년 1월 5일생 · 세상에 온 지 <strong class="text-dahong font-semibold">${daysAlive}일</strong>째`;
+                }
+            }
+
+            const diffMs = eventDate.getTime() - now.getTime();
+            const badgeEl = document.getElementById('dday-badge');
+            const summaryEl = document.getElementById('dday-summary-text');
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minsEl = document.getElementById('cd-mins');
+            const secsEl = document.getElementById('cd-secs');
+
+            const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const eventMidnight = new Date(2027, 0, 2);
+            const dayDiff = Math.round((eventMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+
+            if (diffMs > 0) {
+                const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+                const secs = Math.floor((diffMs / 1000) % 60);
+
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minsEl.textContent = String(mins).padStart(2, '0');
+                secsEl.textContent = String(secs).padStart(2, '0');
+
+                if (dayDiff === 0) {
+                    badgeEl.textContent = 'D-DAY · 오늘 시은이의 돌잔치 날입니다';
+                    summaryEl.textContent = '잠시 후 오전 11시에 뵙겠습니다';
+                } else {
+                    badgeEl.textContent = `시은이의 첫 생일까지 D-${dayDiff}`;
+                    summaryEl.innerHTML = `시은이의 첫 번째 생일이 <strong class="text-meok">${dayDiff}일</strong> 남았습니다`;
+                }
+            } else {
+                const passedDays = Math.abs(dayDiff);
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minsEl.textContent = '00';
+                secsEl.textContent = '00';
+                badgeEl.textContent = passedDays === 0 ? 'D-Day' : `D+${passedDays}`;
+                summaryEl.textContent = '2027년 1월 2일, 시은이의 첫 번째 생일을 함께해 주셔서 감사합니다.';
+            }
+        }
+
+        /**
+         * 8. 스크롤 등장 애니메이션
+         */
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            reveals.forEach(el => observer.observe(el));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            renderJanuary2027Calendar();
+            updateCountdowns();
+            setInterval(updateCountdowns, 1000);
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
