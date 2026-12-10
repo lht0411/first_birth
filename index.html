@@ -525,15 +525,15 @@
     </main>
 
     <!-- 전체화면 사진 보기 라이트박스 모달 -->
-    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col justify-between p-4 select-none">
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col justify-between p-4 select-none">
         <!-- 모달 상단 바: 현재 순서 및 닫기 버튼 -->
-        <div class="flex items-center justify-between text-white/90 pt-2 px-1">
-            <span id="lightbox-counter" class="font-engSerif text-base tracking-widest">1 / 12</span>
+        <div class="flex items-center justify-between text-white pt-2 px-1">
+            <span id="lightbox-counter" class="font-engSerif text-base font-medium tracking-widest drop-shadow">1 / 12</span>
             <button 
                 type="button"
                 onclick="closeLightbox()"
                 aria-label="사진 크게보기 닫기"
-                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
+                class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer"
             >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -574,8 +574,8 @@
         </div>
 
         <!-- 모달 하단 캡션 -->
-        <div class="text-center pb-3">
-            <p id="lightbox-caption" class="font-batang text-sm text-white/85">시은이의 소중한 순간</p>
+        <div class="text-center pb-4">
+            <p id="lightbox-caption" class="inline-block px-4 py-1.5 rounded-full bg-black/50 font-batang text-sm text-white drop-shadow">시은이의 첫 번째 생일 기록</p>
         </div>
     </div>
 
@@ -592,18 +592,18 @@
          * ============================================================================
          */
         const GALLERY_PHOTOS = [
-            { src: './gallery1.jpg', caption: '세상에 첫인사를 건넨 날', label: '01 · 탄생' },
-            { src: './gallery2.jpg', caption: '조그마한 손과 발의 기록', label: '02 · 신생아' },
-            { src: './gallery3.jpg', caption: '방긋방긋 첫 미소를 지은 날', label: '03 · 50일' },
-            { src: './gallery4.jpg', caption: '건강하게 맞이한 백일의 기쁨', label: '04 · 백일' },
-            { src: './gallery5.jpg', caption: '호기심 가득한 반짝이는 눈빛', label: '05 · 4개월' },
-            { src: './gallery6.jpg', caption: '뒤집기에 성공하고 뿌듯한 표정', label: '06 · 5개월' },
-            { src: './gallery7.jpg', caption: '혼자서도 씩씩하게 앉아있어요', label: '07 · 6개월' },
-            { src: './gallery8.jpg', caption: '이유식도 맛있게 냠냠 먹는 날', label: '08 · 7개월' },
-            { src: './gallery9.jpg', caption: '햇살처럼 맑게 웃는 시은이', label: '09 · 8개월' },
-            { src: './gallery10.jpg', caption: '아장아장 첫걸음을 내딛던 순간', label: '10 · 10개월' },
-            { src: './gallery11.jpg', caption: '사랑스러운 한복 자태의 시은이', label: '11 · 돌촬영' },
-            { src: './gallery12.jpg', caption: '어느덧 맞이한 첫 번째 생일', label: '12 · 첫돌' }
+            { src: './gallery1.jpg', caption: '아장아장 내딛는 설레는 첫걸음', label: '01 · 첫돌' },
+            { src: './gallery2.jpg', caption: '싱그러운 과일과 함께한 포근한 순간', label: '02 · 첫돌' },
+            { src: './gallery3.jpg', caption: '호기심 가득 반짝이는 시은이의 눈망울', label: '03 · 첫돌' },
+            { src: './gallery4.jpg', caption: '햇살처럼 맑고 사랑스러운 미소', label: '04 · 첫돌' },
+            { src: './gallery5.jpg', caption: '고운 다홍빛 한복을 입은 오늘의 주인공', label: '05 · 첫돌' },
+            { src: './gallery6.jpg', caption: '단아한 한복 자태로 맞이하는 첫 생일', label: '06 · 첫돌' },
+            { src: './gallery7.jpg', caption: '달항아리처럼 복스럽고 건강하게 자라길', label: '07 · 첫돌' },
+            { src: './gallery8.jpg', caption: '작은 손에 쥔 달콤하고 소중한 기쁨', label: '08 · 첫돌' },
+            { src: './gallery9.jpg', caption: '바라만 보아도 미소가 번지는 사랑둥이', label: '09 · 첫돌' },
+            { src: './gallery10.jpg', caption: '열두 달의 사랑으로 채워진 첫돌의 기록', label: '10 · 첫돌' },
+            { src: './gallery11.jpg', caption: '앞으로 걸어갈 모든 날을 축복하며', label: '11 · 첫돌' },
+            { src: './gallery12.jpg', caption: '시은이의 첫 번째 생일을 함께해 주셔서 감사합니다', label: '12 · 첫돌' }
         ];
 
         /**
